@@ -5,9 +5,9 @@ import React from "react";
 
 type Props = {};
 
-const Footer = (props: Props) => {
+const ScrapperFooter = (props: Props) => {
   return (
-    <footer className="py-12 border-t">
+    <footer className="py-12">
       <div className="max-w-7xl mx-auto px-4">
         <div className="grid md:grid-cols-4 gap-4">
           <div className="flex flex-col items-start">
@@ -96,4 +96,4 @@ const Footer = (props: Props) => {
   );
 };
 
-export default Footer;
+export default ScrapperFooter;

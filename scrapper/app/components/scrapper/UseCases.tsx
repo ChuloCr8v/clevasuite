@@ -1,4 +1,4 @@
-import { CardTitle } from "@/components/ui/card";
+import { CardTitle } from "@/app/components/ui/card";
 import { Button } from "antd";
 import { Target, Zap, Shield, Users, ArrowRight } from "lucide-react";
 import React from "react";

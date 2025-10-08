@@ -2,7 +2,7 @@
 
 import React, { Dispatch, SetStateAction } from "react";
 import { Modal, Form, Input, Button, message } from "antd";
-import { emailData } from "../utils";
+import { emailData } from "../../utils";
 import { CloudDownloadIcon, FileDownIcon } from "lucide-react";
 
 const ExportDataModal = ({

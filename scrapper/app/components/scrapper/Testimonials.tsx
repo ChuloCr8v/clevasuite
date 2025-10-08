@@ -1,4 +1,4 @@
-import { CardContent } from "@/components/ui/card";
+import { CardContent } from "@/app/components/ui/card";
 import { Card } from "antd";
 import { Star } from "lucide-react";
 import React from "react";

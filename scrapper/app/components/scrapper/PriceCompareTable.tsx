@@ -1,4 +1,4 @@
-import { CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { CardHeader, CardTitle, CardContent } from "@/app/components/ui/card";
 import { Card } from "antd";
 import { TrendingUp } from "lucide-react";
 import React from "react";

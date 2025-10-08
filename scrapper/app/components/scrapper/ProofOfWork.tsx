@@ -5,9 +5,9 @@ import { Download } from "lucide-react";
 import React from "react";
 import Marquee from "react-fast-marquee";
 import { FaFileExcel } from "react-icons/fa";
-import { getColor } from "./colors";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { twMerge } from "tailwind-merge";
+import { getColor } from "@/app/utils/colors";
 
 const statData = [
   {

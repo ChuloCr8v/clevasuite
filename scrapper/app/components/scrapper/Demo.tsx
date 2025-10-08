@@ -5,7 +5,7 @@ import React, { useState } from "react";
 import { Eye, Search } from "lucide-react";
 import { useForm, useWatch } from "antd/es/form/Form";
 import SearchResult from "./SearchResult";
-import { getData } from "../utils";
+import { getData } from "../../utils";
 
 const Demo = () => {
   const [form] = useForm();

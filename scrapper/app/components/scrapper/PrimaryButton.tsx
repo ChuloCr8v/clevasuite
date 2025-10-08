@@ -3,24 +3,24 @@ import React from "react";
 import { twMerge } from "tailwind-merge";
 
 type Props = {
-  link: string;
   icon: any;
+  link: string;
   text: string;
   className?: string;
 };
 
-const SecondaryButton = ({ link, icon, text, className }: Props) => {
+const PrimaryButton = ({ icon, link, text, className }: Props) => {
   return (
     <button
       type="button"
       className={twMerge(
-        "md:max-w-[200px] w-full p-4 rounded-xl border hover:border-primary hover:text-primary duration-300 bg-white/20 backdrop-blur-xl",
+        "bg-gradient-to-r from-pink-500 to-purple-500 text-white px-8 py-3 rounded-full font-semibold hover:scale-105 transition-transform shadow-lg shadow-pink-500/30 relative z-10",
         className
       )}
     >
       <Link
         href={link}
-        className="flex items-center gap-2 w-full justify-center  font-semibold"
+        className="flex items-center justify-center gap-2 w-full font-semibold"
       >
         {text}
         {icon}
@@ -29,4 +29,4 @@ const SecondaryButton = ({ link, icon, text, className }: Props) => {
   );
 };
 
-export default SecondaryButton;
+export default PrimaryButton;
