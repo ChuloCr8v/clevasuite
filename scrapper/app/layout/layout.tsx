@@ -1,12 +1,20 @@
-import React, { ReactNode } from "react";
+"use client";
+
+import React, { ReactNode, Suspense, useEffect } from "react";
 import Footer from "./footer";
-import Header from "./header";
+import { useRouter } from "next/navigation";
+import Header from "../components/scrapper/layout/Header";
 
 type Props = {
   children: ReactNode;
 };
 
 const Layout = ({ children }: Props) => {
+  const router = useRouter();
+
+  useEffect(() => {
+    router.push("/scrapper");
+  }, []);
   return (
     <div>
       <Header />

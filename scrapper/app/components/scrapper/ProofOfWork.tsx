@@ -8,6 +8,8 @@ import { FaFileExcel } from "react-icons/fa";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { twMerge } from "tailwind-merge";
 import { getColor } from "@/app/utils/colors";
+import CardWrapper from "../global/CardWrapper";
+import { useTheme } from "next-themes";
 
 const statData = [
   {
@@ -153,22 +155,26 @@ const workData = [
 ];
 
 const ProofOfWork = () => {
+  const { theme } = useTheme();
+
+  const darkMode = theme === "dark";
+
   return (
     <section className="flex flex-col justify-center items-center mb-24">
       <div className="max-w-7xl w-full px-4 flex flex-col justify-center items-center gap-6">
         <div className="space-y-1 text-center mb-4">
           <h2 className="text-3xl lg:text-4xl font-bold mb-2">Proof of Work</h2>
-          <p className="text-gray-600 text-center">
+          <p className="text-gray-600 dark:text-gray-300 text-center">
             Real projects we've completed for <br></br>our clients with
             downloadable sample data
           </p>
         </div>
 
-        <div className="grid md:grid-cols-4 gap-4 w-full h-[200px] max-md:overflow-auto hide-scrollbar">
+        <div className="grid md:grid-cols-4 gap-4 w-full max-md:h-[200px] max-md:overflow-auto hide-scrollbar">
           {statData.map((item, index) => (
-            <div
+            <CardWrapper
               className={twMerge(
-                "p-4 border text-center rounded-xl sticky top-0 bg-white",
+                "text-center rounded-xl sticky top-0",
                 index === 1 && "top-3",
                 index === 2 && "top-6",
                 index === 3 && "top-9",
@@ -179,8 +185,8 @@ const ProofOfWork = () => {
               <p className={`${getColor()} font-semibold text-2xl`}>
                 {item.count}
               </p>
-              <p className="text-gray-600">{item.label}</p>
-            </div>
+              <p className="text-gray-600 dark:text-gray-300">{item.label}</p>
+            </CardWrapper>
           ))}
         </div>
 
@@ -188,6 +194,7 @@ const ProofOfWork = () => {
           pauseOnClick
           pauseOnHover
           gradient={!useIsMobile()}
+          gradientColor={darkMode ? "#0a0a0a" : "white"}
           className="flex items-center gap-4 "
         >
           {workData.map((item) => (

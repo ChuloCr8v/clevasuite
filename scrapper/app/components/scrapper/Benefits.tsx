@@ -15,6 +15,7 @@ import { twMerge } from "tailwind-merge";
 import PrimaryButton from "./PrimaryButton";
 import { FaArrowRight } from "react-icons/fa";
 import SecondaryButton from "./SecondaryButton";
+import CardWrapper from "../global/CardWrapper";
 
 export const data = [
   {
@@ -44,19 +45,19 @@ const Benefits = () => {
   return (
     <section
       id="features"
-      className="py-20 pt-80 relative z-20 place-self-center w-screen bg-white flex flex-col justify-center items-center"
+      className="py-20 pt-80 relative z-20 place-self-center w-screen bg-background flex flex-col justify-center items-center"
     >
-      <div className="space-y-10 px-4 -mt-48 flex flex-col justify-center items-center  max-w-7xl ">
+      <div className="space-y-10 px-4 -mt-48 flex flex-col justify-center items-center  max-w-4xl ">
         <h2 className="text-3xl font-semibold text-center">
           Turn Competitor Websites Into<br></br> Your Secret Weapon
         </h2>
 
-        <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-4 max-md:h-[300px] max-md:overflow-auto hide-scrollbar ">
+        <div className="grid md:grid-cols-2 gap-4 max-md:h-[250px] max-md:overflow-auto hide-scrollbar ">
           {data.map((feature, index) => (
-            <div
+            <CardWrapper
               key={index}
               className={twMerge(
-                `text-center bg-white rounded-xl border-2 py-12 px-4 space-y-4 max-md:sticky top-0`,
+                `text-center py-12 px-4 space-y-4 max-md:sticky top-0`,
                 index === 1 && "top-3",
                 index === 2 && "top-6",
                 index === 3 && "top-9",
@@ -68,7 +69,7 @@ const Benefits = () => {
                 <CardTitle>{feature.title}</CardTitle>
               </div>
               <p className="text-muted-foreground">{feature.description}</p>
-            </div>
+            </CardWrapper>
           ))}
         </div>
 

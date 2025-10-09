@@ -25,7 +25,7 @@ const Demo = () => {
           See Your Competition's{" "}
           <span className="block text-primary">Pricing Strategy</span>
         </h3>
-        <p className="text-sm text-gray-600 max-w-xl text-center">
+        <p className="text-sm text-gray-600 dark:text-gray-300 max-w-xl text-center">
           Enter any product keyword and instantly discover how your competitors
           are pricing similar items. Get real-time insights to optimize your
           pricing strategy.
@@ -44,12 +44,15 @@ const Demo = () => {
               },
             ]}
           >
-            <Input className="w-full rounded-md h-9" allowClear />
+            <Input
+              className="w-full rounded-md h-9 !bg-transparent text-white dark:border-gray-600 border-gray-300"
+              allowClear
+            />
           </Form.Item>
 
           <Button
             loading={isLoading}
-            className="rounded-md h-9 -mt-6 "
+            className="rounded-md h-9 -mt-6 dark:text-gray-300 text-gray-600 !border-gray-600"
             type="primary"
             disabled={!searchItem}
             icon={<Search className="h-3.5 -ml-1 mt-1" />}
@@ -68,7 +71,7 @@ const Demo = () => {
           </Button>
         </Form>
 
-        <p className="flex items-center text-gray-600 text-sm">
+        <p className="flex items-center text-gray-600 dark:text-gray-300 text-sm">
           <Eye className="h-4" />{" "}
           <span className="">Live demo - Real competitor data</span>
         </p>

@@ -1,4 +1,5 @@
 import React from "react";
+import CardWrapper from "../global/CardWrapper";
 
 const data = [
   {
@@ -10,20 +11,22 @@ const data = [
     count: "98.9%",
   },
   {
-    label: "Happy Clients",
+    label: "Happy Users",
     count: "200+",
   },
 ];
 
 const Statistics = () => {
   return (
-    <section className="flex flex-col items-center justify-center relative z-50 mt-4 px-4 translate-y-10">
-      <div className="max-w-5xl grid grid-cols-3 gap-2 md:gap-4 w-full">
+    <section className="flex flex-col items-center justify-center relative z-50 px-4 mt-12">
+      <div className="max-w-4xl grid md:grid-cols-3 gap-2 md:gap-4 w-full">
         {data.map((item) => (
-          <div className="bg-white backdrop-blur-2xl  p-6 rounded-xl shadow-lg  w-full text-center border">
+          <CardWrapper>
             <p className="font-semibold text-2xl text-primary">{item.count}</p>
-            <p className="font-gray-600 text-center">{item.label}</p>
-          </div>
+            <p className="text-gray-600 dark:text-gray-300 text-center">
+              {item.label}
+            </p>
+          </CardWrapper>
         ))}
       </div>
     </section>

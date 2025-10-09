@@ -1,11 +1,11 @@
 import Link from "next/link";
-import React from "react";
+import React, { ReactNode } from "react";
 import { twMerge } from "tailwind-merge";
 
 type Props = {
   icon: any;
   link: string;
-  text: string;
+  text: ReactNode;
   className?: string;
 };
 

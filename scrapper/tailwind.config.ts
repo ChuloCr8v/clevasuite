@@ -11,6 +11,7 @@ const config: Config = {
 	theme: {
 		extend: {
 			colors: {
+				outline: "#a1a1a1",
 				primary: "#1677ff",
 				background: 'hsl(var(--background))',
 				foreground: 'hsl(var(--foreground))',

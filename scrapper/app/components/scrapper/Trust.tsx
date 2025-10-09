@@ -1,6 +1,7 @@
 import Image from "next/image";
 import React from "react";
 import Marquee from "react-fast-marquee";
+import CardWrapper from "../global/CardWrapper";
 
 type Props = {};
 
@@ -25,13 +26,13 @@ const Trust = (props: Props) => {
   ];
 
   return (
-    <div className="flex flex-col justify-center items-center px-4 ">
-      <section className="max-w-5xl w-full place-self-center py-12 bg-white border rounded-3xl relative z-20  shadow-lg">
-        <div className="px-4 text-center">
-          <p className="text-2xl font-bold mb-8">
+    <div className="flex flex-col justify-center items-center px-4 -mt-24">
+      <CardWrapper className="px-0 max-w-4xl w-full place-self-center py-12 rounded-2xl">
+        <div className="text-center">
+          <p className="text-xl md:text-2xl font-bold mb-8 px-4 ">
             Trusted by 200+ eCommerce brands and agencies
           </p>
-          <Marquee loop={0} gradient>
+          <Marquee loop={0} className="max-md:my-12 md:my-8">
             {data.map((item) => (
               <div className="flex items-center gap-2 mx-12">
                 <Image
@@ -48,7 +49,7 @@ const Trust = (props: Props) => {
             Powered scrapers for 3 of the top 50 Shopify stores
           </p>
         </div>
-      </section>
+      </CardWrapper>
     </div>
   );
 };
