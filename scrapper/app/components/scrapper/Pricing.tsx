@@ -62,7 +62,7 @@ const Pricing = (props: Props) => {
 
   const handleClick = (title: string, data?: PricingItem) => {
     if (title === "Demo") {
-      router.push("/#demo");
+      router.push("/scrapper/#demo");
       return;
     } else {
       setVisible(true);
@@ -107,7 +107,7 @@ const Pricing = (props: Props) => {
             type="primary"
             className="rounded-full absolute bottom-4 right-4 h-12 w-12"
           >
-            <Link href={"/#demo"}>
+            <Link href={"/scrapper/#demo"}>
               <ArrowRight className="animate-pulse !text-2xl" />
             </Link>
           </Button>

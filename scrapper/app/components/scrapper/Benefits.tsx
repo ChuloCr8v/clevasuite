@@ -76,7 +76,7 @@ const Benefits = () => {
         <div className="flex flex-col justify-center items-center sm:flex-row gap-4 mt-4 w-full">
           <PrimaryButton
             icon={<FaArrowRight />}
-            link={"/#demo"}
+            link={"/scrapper/#demo"}
             text={"Free Demo"}
           />
           <SecondaryButton

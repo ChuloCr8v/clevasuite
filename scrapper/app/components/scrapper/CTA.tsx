@@ -22,7 +22,7 @@ const CTA = () => {
             text={"Get Started"}
           />
           <SecondaryButton
-            link={"/#demo"}
+            link={"/scrapper/#demo"}
             icon={<Play />}
             text={"Claim Your Free Competitor Demo"}
             className="md:max-w-fit"

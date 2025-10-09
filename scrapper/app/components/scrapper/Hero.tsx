@@ -42,7 +42,7 @@ const Hero = () => {
                 <PrimaryButton
                   className="w-full"
                   icon={<FaArrowRight />}
-                  link={"/#demo"}
+                  link={"/scrapper/#demo"}
                   text={
                     <span className="relative shimmer-button">Free Demo</span>
                   }

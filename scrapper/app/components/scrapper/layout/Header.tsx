@@ -64,7 +64,7 @@ const Header = () => {
         className={twMerge(
           "relative max-w-4xl w-full mx-auto px-8 py-4 flex flex-col md:flex-row items-center md:justify-between overflow-hidden border rounded-full md:rounded-full",
           "backdrop-blur-lg transition-all duration-300",
-          "bg-white/70 border-gray-200 shadow-sm dark:bg-background/60 dark:border-zinc-800 dark:shadow-none",
+          "bg-white/70 border-gray-200 shadow-sm dark:bg-black/60 dark:border-zinc-800 dark:shadow-none",
           showNav && "rounded-xl"
         )}
       >
