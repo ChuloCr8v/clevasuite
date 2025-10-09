@@ -70,7 +70,7 @@ const Hero = ({
       </div>
 
       {heroImg && (
-        <div className="relative w-full flex flex-col justify-center items-center ">
+        <div className="relative w-full flex flex-col justify-center items-center">
           <div className="bg-gradient-to-b from-white to-transparent h-40 w-full absolute -top-10 z-10"></div>
           <Image
             src={heroImg ?? "/hero-vid.gif"}

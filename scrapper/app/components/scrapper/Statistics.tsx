@@ -18,7 +18,7 @@ const data = [
 
 const Statistics = () => {
   return (
-    <section className="flex flex-col items-center justify-center relative z-50 px-4 mt-12">
+    <section className="flex flex-col items-center justify-center relative px-4 mt-4">
       <div className="max-w-4xl grid md:grid-cols-3 gap-2 md:gap-4 w-full">
         {data.map((item) => (
           <CardWrapper>

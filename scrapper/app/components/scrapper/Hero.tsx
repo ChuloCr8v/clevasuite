@@ -42,7 +42,7 @@ const Hero = () => {
                 <PrimaryButton
                   className="w-full"
                   icon={<FaArrowRight />}
-                  link={"/scrapper/#demo"}
+                  link={"/scrapper/demo"}
                   text={
                     <span className="relative shimmer-button">Free Demo</span>
                   }
@@ -60,7 +60,7 @@ const Hero = () => {
       </div>
 
       <div className="relative w-full flex flex-col justify-center items-center">
-        {/* <div className="bg-gradient-to-b from-white/90 dark:from-background to-transparent h-40 w-full absolute -top-10 z-10"></div> */}
+        <div className="bg-gradient-to-b from-white/90 dark:from-black to-transparent h-60 w-full absolute -top-10 z-10"></div>
         <Image
           src="/hero-vid.gif"
           height={1000}

@@ -57,7 +57,7 @@ const Benefits = () => {
             <CardWrapper
               key={index}
               className={twMerge(
-                `text-center py-12 px-4 space-y-4 max-md:sticky top-0`,
+                `text-center p-4 space-y-4 max-md:sticky top-0`,
                 index === 1 && "top-3",
                 index === 2 && "top-6",
                 index === 3 && "top-9",
@@ -66,7 +66,7 @@ const Benefits = () => {
             >
               <div>
                 {feature.icon}
-                <CardTitle>{feature.title}</CardTitle>
+                <CardTitle className="">{feature.title}</CardTitle>
               </div>
               <p className="text-muted-foreground">{feature.description}</p>
             </CardWrapper>
@@ -76,7 +76,7 @@ const Benefits = () => {
         <div className="flex flex-col justify-center items-center sm:flex-row gap-4 mt-4 w-full">
           <PrimaryButton
             icon={<FaArrowRight />}
-            link={"/scrapper/#demo"}
+            link={"/#demo"}
             text={"Free Demo"}
           />
           <SecondaryButton
