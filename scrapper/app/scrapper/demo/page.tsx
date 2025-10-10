@@ -347,14 +347,14 @@ const AmazonResultsPage = () => {
               loading={isLoading}
               icon={<Filter className="h-4 w-4" />}
               size="large"
-              className="place-self-end px-12 max-md:w-full !bg-background/30 backdrop-blur-sm border-primary text-primary"
+              className="place-self-end px-12 !bg-background/30 backdrop-blur-sm border-primary text-primary"
             >
               Apply Filters
             </Button>
             <Button
               size="large"
               loading={isLoading}
-              className="rounded-md px-6 max-md:w-full text-gray-300 border-none"
+              className="rounded-md px-6  text-gray-300 border-none"
               type="primary"
               // disabled={!searchItem}
               icon={<Search className="h-3.5 -ml-1 mt-1" />}

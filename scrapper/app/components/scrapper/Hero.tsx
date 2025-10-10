@@ -29,11 +29,11 @@ const Hero = () => {
 
               <p className="text-gray-600 dark:text-gray-300 max-w-3xl text-lg">
                 Extract real-time product prices, reviews, and inventory levels
-                from Amazon, Walmart, or any eCommerce site — powered by{" "}
+                from Amazon, powered by{" "}
                 <span className="bg-gradient-to-r from-pink-500 to-indigo-400 bg-clip-text text-transparent font-semibold shimmer-text">
                   AI-driven automation
                 </span>{" "}
-                — so you can reprice faster, predict trends, and stock smarter.
+                , so you can reprice faster, predict trends, and stock smarter.
               </p>
             </div>
 

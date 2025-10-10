@@ -1,6 +1,6 @@
 "use client";
 
-import React, { ReactNode, Suspense, useEffect } from "react";
+import React, { ReactNode, Suspense, useEffect, useState } from "react";
 import Footer from "./footer";
 import Header from "../components/scrapper/layout/Header";
 
@@ -9,11 +9,20 @@ type Props = {
 };
 
 const Layout = ({ children }: Props) => {
+  const [showLayout, setShowLayout] = useState(false);
+
+  useEffect(() => {
+    const route = window.location.pathname;
+
+    console.log("first", showLayout);
+    setShowLayout(route.includes("auth"));
+  }, [showLayout]);
+
   return (
-    <div>
-      <Header />
+    <div className="text-gray-600 dark:text-gray-500">
+      {showLayout && <Header />}
       {children}
-      <Footer />
+      {showLayout && <Footer />}
     </div>
   );
 };

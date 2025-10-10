@@ -6,6 +6,8 @@ import { twMerge } from "tailwind-merge";
 import { FaBars } from "react-icons/fa";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { ThemeToggle } from "../../global/ThemeToggle";
+import { Button } from "antd";
+import { UserRound } from "lucide-react";
 
 const Header = () => {
   const [isMobile, setIsMobile] = useState(false);
@@ -49,6 +51,8 @@ const Header = () => {
     { title: "FAQ", link: "#faq" },
   ];
 
+  const user = false;
+
   return (
     <motion.header
       className={twMerge(
@@ -71,7 +75,7 @@ const Header = () => {
         {/* Rest of your header content remains the same */}
         <div className="flex items-center justify-between w-full md:w-fit relative z-50">
           <Link
-            href="#hero"
+            href="/"
             className="flex items-center space-x-2"
             onClick={() => setShowNav(!isMobile)}
           >
@@ -112,6 +116,12 @@ const Header = () => {
         {/* Theme Toggle */}
         <div className="flex items-center gap-4 z-[9999] max-md:absolute right-6 top-3.5">
           <ThemeToggle />
+
+          <Button shape="circle">
+            <Link href={user ? "/dashboard" : "/auth/signin"}>
+              <UserRound size={18} />
+            </Link>
+          </Button>
           <div className="h-9 w-9 rounded-full border hover:bg-gray-100 dark:hover:bg-gray-800 transition flex items-center justify-center md:hidden cursor-pointer">
             <FaBars
               className={twMerge("text-xl  text-gray-700 dark:text-gray-300")}

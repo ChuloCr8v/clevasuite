@@ -1,12 +1,13 @@
 "use client";
 
 import { Button } from "antd";
-import { ArrowRight, Check, CheckCircleIcon } from "lucide-react";
+import { ArrowRight, CheckCircleIcon } from "lucide-react";
 import React, { useState } from "react";
 import { twMerge } from "tailwind-merge";
 import ContactModal from "./ContactModal";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import CardWrapper from "../global/CardWrapper";
 
 type Props = {};
 
@@ -27,30 +28,51 @@ export const pricingItemData = {
 export const pricingData: PricingItem[] = [
   {
     title: "Demo",
-    subtitle: "A sneek into what we can offer you",
+    subtitle: "Try it free — see real Amazon data instantly",
     price: 0,
-    features: ["500 products/one-time", "1 Competitor", "CSV exports"],
+    features: [
+      "Scrape up to 100 products (one-time)",
+      "1 ASIN or Keyword Search",
+      "Partial CSV/JSON export",
+      "View key data: title, price, rating",
+    ],
   },
   {
     title: "Starter",
-    subtitle: "Perfect for small businesses",
-    price: 99,
-    features: ["10,000 products/month", "Multiple Competitors", "CSV exports"],
-  },
-  {
-    title: "Growth",
-    subtitle: "For growing eCommerce stores",
-    price: 199,
-    features: ["50,000 products/month", "Multiple Competitors", "API access"],
-  },
-  {
-    title: "Agency",
-    subtitle: "For agencies and enterprises",
-    price: 399,
+    subtitle: "For small sellers validating product ideas",
+    price: 29,
     features: [
-      "250k products/month",
-      "Unlimited Competitors",
-      "White-label reports",
+      "Up to 5,000 products/month",
+      "Multi-ASIN & keyword search",
+      "Full CSV/JSON exports",
+      "Basic AI data cleaning",
+      "Shared proxies & standard speed",
+    ],
+  },
+  {
+    title: "Pro",
+    subtitle: "For growing stores & research teams",
+    price: 79,
+    features: [
+      "Up to 25,000 products/month",
+      "Competitor & category scraping",
+      "Scheduled scraping (daily/weekly)",
+      "Smart AI parsing & summary reports",
+      "Proxy rotation & faster speed",
+      "API access for integrations",
+    ],
+  },
+  {
+    title: "Business",
+    subtitle: "For agencies, analysts & enterprise use",
+    price: 199,
+    features: [
+      "Up to 100,000+ products/month",
+      "Unlimited competitors & keywords",
+      "Dedicated proxies for stability",
+      "White-label CSV/JSON reports",
+      "Priority API bandwidth",
+      "Team collaboration access",
     ],
   },
 ];
@@ -74,30 +96,39 @@ const Pricing = (props: Props) => {
   return (
     <section
       id="pricing"
-      className="pt-8 w-screen bg-gradient-to-b from-green-100 to-transparent "
+      className="pt-8 w-screen bg-gradient-to-b from-primary/20 to-transparent"
     >
       <div className="flex flex-col justify-center items-center mx-auto px-4 mt-8">
-        <div className="text-center mb-8">
+        <div className="text-center mb-8 max-w-2xl">
           <h2 className="text-3xl lg:text-4xl font-bold mb-4">
-            Pricing for Every Scale
+            Get Amazon Data at Any Scale
           </h2>
+          <p className="text-gray-600 dark:text-gray-400 text-lg">
+            Scrape, analyze, and export Amazon data in seconds — powered by AI
+            precision.
+          </p>
         </div>
 
-        <div className="flex items-start justify-between max-w-[600px] w-full border rounded-xl p-6 relative bg-white/40">
-          <div className="">
-            <p className="text-2xl font-semibold">{pricingData[0].title}</p>
-            <p className="text-gray-600">{pricingData[0].subtitle}</p>
+        {/* Demo Plan */}
+        <CardWrapper className="flex items-start justify-between max-w-[600px] w-full border rounded-xl p-6 relative">
+          <div>
+            <p className="text-2xl font-semibold text-left">
+              {pricingData[0].title}
+            </p>
+            <p className="text-gray-600 dark:text-gray-400">
+              {pricingData[0].subtitle}
+            </p>
             <div className="space-y-1 -ml-1 mt-4">
               {pricingData[0].features.map((f, index) => (
                 <div className="flex items-center gap-2" key={index}>
                   <CheckCircleIcon className="h-4 text-primary" />{" "}
-                  <span className="text-gray-600">{f}</span>
+                  <span className="text-gray-600 dark:text-gray-400">{f}</span>
                 </div>
               ))}
             </div>
           </div>
-          <div className="">
-            <span className="text-4xl text-black font-semibold">
+          <div>
+            <span className="text-4xl text-black dark:text-white font-semibold">
               ${pricingData[0].price}
             </span>
             /month
@@ -107,17 +138,18 @@ const Pricing = (props: Props) => {
             type="primary"
             className="rounded-full absolute bottom-4 right-4 h-12 w-12"
           >
-            <Link href={"/scrapper/#demo"}>
+            <Link href={"/scrapper/demo"}>
               <ArrowRight className="animate-pulse !text-2xl" />
             </Link>
           </Button>
-        </div>
+        </CardWrapper>
 
+        {/* Paid Plans */}
         <div className="grid md:grid-cols-3 gap-4 max-w-7xl w-full mt-8 mx-auto">
           {pricingData.slice(1).map((item, index) => (
-            <div
+            <CardWrapper
               className={twMerge(
-                "border rounded-xl p-4 py-6 space-y-6 relative flex flex-col  bg-white/40",
+                "space-y-6 relative flex flex-col",
                 index === 1 && "border-primary pt-0 mt-4 md:mt-0"
               )}
               key={index}
@@ -127,13 +159,15 @@ const Pricing = (props: Props) => {
                   Most Popular
                 </div>
               )}
-              <div className="">
+              <div>
                 <h2 className="font-semibold text-2xl">{item.title}</h2>
-                <p className="text-gray-600">{item.subtitle}</p>
+                <p className="text-gray-600 dark:text-gray-400">
+                  {item.subtitle}
+                </p>
               </div>
 
-              <div className="">
-                <span className="text-3xl text-black font-semibold">
+              <div>
+                <span className="text-3xl text-black dark:text-white font-semibold">
                   ${item.price}
                 </span>
                 /month
@@ -143,7 +177,9 @@ const Pricing = (props: Props) => {
                 {item.features.map((f, index) => (
                   <div className="flex items-center gap-2" key={index}>
                     <CheckCircleIcon className="h-4 text-primary" />{" "}
-                    <span className="text-gray-600">{f}</span>
+                    <span className="text-gray-600 dark:text-gray-400">
+                      {f}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -153,20 +189,18 @@ const Pricing = (props: Props) => {
                 type="primary"
                 className="w-full h-9 font-semibold"
               >
-                Get Started
+                {item.title === "Starter"
+                  ? "Start Free Trial"
+                  : item.title === "Pro"
+                  ? "Upgrade to Pro"
+                  : "Contact Sales"}
               </Button>
-            </div>
+            </CardWrapper>
           ))}
         </div>
 
-        {/* <div className="text-center mt-8">
-          <p className="text-lg font-medium">
-            7-day free trial – cancel if data isn't 95%+ accurate.
-          </p>
-        </div> */}
-
         <Button size="large" type="primary" className="place-self-center mt-12">
-          Custom Request
+          Custom Data Request
         </Button>
       </div>
 
