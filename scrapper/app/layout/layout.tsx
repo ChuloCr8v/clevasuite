@@ -2,7 +2,6 @@
 
 import React, { ReactNode, Suspense, useEffect } from "react";
 import Footer from "./footer";
-import { useRouter } from "next/navigation";
 import Header from "../components/scrapper/layout/Header";
 
 type Props = {
@@ -10,11 +9,6 @@ type Props = {
 };
 
 const Layout = ({ children }: Props) => {
-  const router = useRouter();
-
-  useEffect(() => {
-    router.push("/scrapper");
-  }, []);
   return (
     <div>
       <Header />

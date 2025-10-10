@@ -52,7 +52,7 @@ const Header = () => {
   return (
     <motion.header
       className={twMerge(
-        "w-screen fixed top-10 left-0 z-50 px-4 transition-all duration-300"
+        "w-screen fixed top-10 left-0 z-[9999999] px-4 transition-all duration-300"
       )}
       animate={{
         y: hidden ? -100 : 0,

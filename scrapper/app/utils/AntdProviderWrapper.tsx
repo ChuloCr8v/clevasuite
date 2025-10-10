@@ -7,15 +7,29 @@ import { useTheme } from "next-themes";
 const { darkAlgorithm, defaultAlgorithm } = antdTheme;
 
 const AntdThemeProvider = ({ children }: { children: React.ReactNode }) => {
-  const { resolvedTheme } = useTheme();
+  const { theme: resolvedTheme } = useTheme();
+
+  const darkMode = resolvedTheme === "dark";
+  const textColor = darkMode ? "white" : "black";
 
   return (
     <ConfigProvider
       theme={{
-        algorithm: resolvedTheme === "dark" ? darkAlgorithm : defaultAlgorithm,
+        algorithm: darkMode ? darkAlgorithm : defaultAlgorithm,
         token: {
-          colorPrimary: resolvedTheme === "dark" ? "#00b96b" : "#1677ff",
+          colorPrimary: "#1677ff",
           borderRadius: 8,
+        },
+        components: {
+          Select: {
+            selectorBg: "transparent",
+          },
+          Input: {
+            colorBgMask: "transparent",
+          },
+          Form: {
+            itemMarginBottom: 16,
+          },
         },
       }}
     >

@@ -7,8 +7,8 @@ import AntdThemeProvider from "./AntdProviderWrapper";
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <AntdThemeProvider>
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
+      <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
+        <AntdThemeProvider>
           {children}
           <Toaster
             position="top-right"
@@ -21,8 +21,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
               },
             }}
           />
-        </ThemeProvider>
-      </AntdThemeProvider>
+        </AntdThemeProvider>
+      </ThemeProvider>
     </>
   );
 }

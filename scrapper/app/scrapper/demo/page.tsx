@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { useForm, useWatch } from "antd/es/form/Form";
 import CardWrapper from "@/app/components/global/CardWrapper";
+import CustomLabel from "@/app/components/global/CustomLabel";
 
 const { Option } = Select;
 
@@ -210,7 +211,7 @@ const AmazonResultsPage = () => {
       name: "category",
       label: "Category",
       element: (
-        <Select className="w-44">
+        <Select className="" size="large">
           <Option value="all">All Categories</Option>
           <Option value="electronics">Electronics</Option>
           <Option value="furniture">Furniture</Option>
@@ -222,7 +223,7 @@ const AmazonResultsPage = () => {
       name: "sort",
       label: "Sort By",
       element: (
-        <Select className="w-44">
+        <Select size="large">
           <Option value="none">Default</Option>
           <Option value="price_low">Price: Low → High</Option>
           <Option value="price_high">Price: High → Low</Option>
@@ -235,7 +236,7 @@ const AmazonResultsPage = () => {
       name: "rating",
       label: "Minimum Rating",
       element: (
-        <Select className="w-44">
+        <Select className="" size="large">
           <Option value="all">All Ratings</Option>
           <Option value="4plus">4★ & above</Option>
           <Option value="3plus">3★ & above</Option>
@@ -246,7 +247,7 @@ const AmazonResultsPage = () => {
       name: "priceRange",
       label: "Price Range ($)",
       element: (
-        <div className="flex items-center gap-3 w-64">
+        <div className="flex items-center gap-3">
           <Input
             type="number"
             min={0}
@@ -254,6 +255,7 @@ const AmazonResultsPage = () => {
             value={priceRange[0]}
             onChange={(e) => handleInputChange(0, Number(e.target.value))}
             className="w-16"
+            size="large"
           />
           <Slider
             range
@@ -271,6 +273,7 @@ const AmazonResultsPage = () => {
             value={priceRange[1]}
             onChange={(e) => handleInputChange(1, Number(e.target.value))}
             className="w-16"
+            size="large"
           />
         </div>
       ),
@@ -280,13 +283,13 @@ const AmazonResultsPage = () => {
   return (
     <div className="min-h-screen flex flex-col items-center px-4 lg:px-10">
       {/* Hero Section */}
-      <div className="mb-10 text-center h-screen pt-48 w-screen flex flex-col justify-center items-center relative bg-gradient-to-b from-primary/20 to-transparent">
+      <div className="mb-10 text-center h-screen pt-48 w-screen flex flex-col justify-center items-center relative bg-gradient-to-b from-primary/20 to-transparent px-4">
         <div className="relative z-50 space-y-3">
           <h3 className="font-semibold text-3xl lg:text-6xl -mt-60">
             See Your Competition's{" "}
             <span className="block text-primary">Pricing Strategy</span>
           </h3>
-          <p className="text-sm text-gray-600 dark:text-gray-400 max-w-xl mx-auto mt-6">
+          <p className="text-lg text-gray-600 dark:text-gray-400 max-w-xl mx-auto mt-12">
             Search any Amazon product keyword and instantly view real competitor
             listings, pricing, and reviews.
           </p>
@@ -294,10 +297,10 @@ const AmazonResultsPage = () => {
       </div>
 
       {/* Search + Filters */}
-      <div className="max-w-5xl -mt-[300px] w-full">
+      <div className="max-w-5xl -mt-[200px] max-md:-mt-[400px] w-full">
         <Form
           form={form}
-          className="flex items-center w-full gap-2"
+          className="flex max-md:flex-col items-center w-full gap-2 max-w-xl place-self-center"
           initialValues={{
             category: "all",
             sort: "none",
@@ -312,74 +315,56 @@ const AmazonResultsPage = () => {
           >
             <Input
               size="large"
-              className="w-full rounded-md h-9 !bg-transparent text-white dark:border-gray-600 border-gray-300"
+              className="w-full !bg-transparent h-12"
               allowClear
               placeholder="Search for a product..."
             />
           </Form.Item>
-
-          <Button
-            size="large"
-            loading={isLoading}
-            className="rounded-md h-9 -mt-6 dark:text-gray-300 text-gray-600 !border-gray-600"
-            type="primary"
-            disabled={!searchItem}
-            icon={<Search className="h-3.5 -ml-1 mt-1" />}
-            iconPosition="end"
-            onClick={handleSearch}
-          >
-            Search
-          </Button>
         </Form>
 
         {/* Filter Controls */}
-        <Card className="mt-6 p-4 rounded-xl shadow-sm dark:bg-gray-900 border border-gray-200 dark:border-gray-700">
+        <CardWrapper className="shadow-sm flex flex-col items-end">
           <Form
             form={form}
             layout="vertical"
-            className="flex flex-wrap items-center gap-6 w-full"
+            className="grid md:grid-cols-4 items-center gap-x-4 w-full"
           >
             {filterItems.map((filter) => (
               <Form.Item
                 key={filter.name}
                 name={filter.name}
-                label={filter.label}
+                label={<CustomLabel label={filter.label} />}
+                className="w-full"
               >
                 {filter.element}
               </Form.Item>
             ))}
-
+          </Form>
+          <div className="flex items-center gap-3 mt-3">
             <Button
-              type="primary"
+              type="default"
               onClick={handleSearch}
               loading={isLoading}
               icon={<Filter className="h-4 w-4" />}
+              size="large"
+              className="place-self-end px-12 max-md:w-full !bg-background/30 backdrop-blur-sm border-primary text-primary"
             >
               Apply Filters
             </Button>
-
-            <Tooltip title="Toggle view">
-              <div className="flex items-center gap-2">
-                <LayoutGrid
-                  className={`h-5 w-5 ${
-                    viewMode === "grid" ? "text-primary" : "text-gray-500"
-                  }`}
-                />
-                <Switch
-                  checked={viewMode === "table"}
-                  onChange={(checked) =>
-                    setViewMode(checked ? "table" : "grid")
-                  }
-                />
-                <TableIcon
-                  className={`h-5 w-5 ${
-                    viewMode === "table" ? "text-primary" : "text-gray-500"
-                  }`}
-                />
-              </div>
-            </Tooltip>
-          </Form>
-        </Card>
+            <Button
+              size="large"
+              loading={isLoading}
+              className="rounded-md px-6 max-md:w-full text-gray-300 border-none"
+              type="primary"
+              // disabled={!searchItem}
+              icon={<Search className="h-3.5 -ml-1 mt-1" />}
+              iconPosition="end"
+              onClick={handleSearch}
+            >
+              Search
+            </Button>
+          </div>
+        </CardWrapper>
       </div>
 
       <div className="flex items-center justify-center mt-3 text-sm text-gray-600 dark:text-gray-300">
@@ -388,9 +373,27 @@ const AmazonResultsPage = () => {
       </div>
 
       {/* Results */}
-      <div className="mt-10 w-full max-w-6xl">
+      <div className="mt-10 w-full max-w-6xl flex flex-col gap-4 items-end">
+        <Tooltip title="Toggle view">
+          <CardWrapper className="w-fit p-2 flex items-center gap-2">
+            <LayoutGrid
+              className={`h-5 w-5 ${
+                viewMode === "grid" ? "text-primary" : "text-gray-500"
+              }`}
+            />
+            <Switch
+              checked={viewMode === "table"}
+              onChange={(checked) => setViewMode(checked ? "table" : "grid")}
+            />
+            <TableIcon
+              className={`h-5 w-5 ${
+                viewMode === "table" ? "text-primary" : "text-gray-500"
+              }`}
+            />
+          </CardWrapper>
+        </Tooltip>
         {viewMode === "grid" ? (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
             {filteredData.map((item) => (
               <CardWrapper key={item.id} className="rounded-xl">
                 <img
@@ -418,7 +421,7 @@ const AmazonResultsPage = () => {
             rowKey="id"
             loading={isLoading}
             pagination={{ pageSize: 10 }}
-            className="rounded-xl overflow-hidden shadow-sm dark:bg-gray-900"
+            className="rounded-xl overflow-hidden shadow-sm dark:bg-background  w-full"
           />
         )}
       </div>
