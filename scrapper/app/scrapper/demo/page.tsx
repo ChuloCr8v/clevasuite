@@ -10,7 +10,6 @@ import {
   Switch,
   Table,
   Tag,
-  Card,
   Tooltip,
 } from "antd";
 import {
@@ -23,6 +22,8 @@ import {
 import { useForm, useWatch } from "antd/es/form/Form";
 import CardWrapper from "@/app/components/global/CardWrapper";
 import CustomLabel from "@/app/components/global/CustomLabel";
+import { twMerge } from "tailwind-merge";
+import { motion } from "framer-motion";
 
 const { Option } = Select;
 
@@ -211,7 +212,7 @@ const AmazonResultsPage = () => {
       name: "category",
       label: "Category",
       element: (
-        <Select className="" size="large">
+        <Select className="text-left" size="large">
           <Option value="all">All Categories</Option>
           <Option value="electronics">Electronics</Option>
           <Option value="furniture">Furniture</Option>
@@ -223,7 +224,7 @@ const AmazonResultsPage = () => {
       name: "sort",
       label: "Sort By",
       element: (
-        <Select size="large">
+        <Select className="text-left" size="large">
           <Option value="none">Default</Option>
           <Option value="price_low">Price: Low → High</Option>
           <Option value="price_high">Price: High → Low</Option>
@@ -236,7 +237,7 @@ const AmazonResultsPage = () => {
       name: "rating",
       label: "Minimum Rating",
       element: (
-        <Select className="" size="large">
+        <Select className="text-left" size="large">
           <Option value="all">All Ratings</Option>
           <Option value="4plus">4★ & above</Option>
           <Option value="3plus">3★ & above</Option>
@@ -283,9 +284,9 @@ const AmazonResultsPage = () => {
   return (
     <div className="min-h-screen flex flex-col items-center px-4 lg:px-10">
       {/* Hero Section */}
-      <div className="mb-10 text-center h-screen pt-48 w-screen flex flex-col justify-center items-center relative bg-gradient-to-b from-primary/20 to-transparent px-4">
+      <div className="mb-10 text-center  lg:h-screen pt-48 w-screen flex flex-col justify-center items-center relative bg-gradient-to-b from-primary/20 to-transparent px-4">
         <div className="relative z-50 space-y-3">
-          <h3 className="font-semibold text-3xl lg:text-6xl -mt-60">
+          <h3 className="font-semibold text-3xl lg:text-6xl lg:-mt-60 dark:text-gray-200 text-gray-800">
             See Your Competition's{" "}
             <span className="block text-primary">Pricing Strategy</span>
           </h3>
@@ -297,7 +298,7 @@ const AmazonResultsPage = () => {
       </div>
 
       {/* Search + Filters */}
-      <div className="max-w-5xl -mt-[200px] max-md:-mt-[400px] w-full">
+      <div className="max-w-5xl lg:-mt-[200px] w-full">
         <Form
           form={form}
           className="flex max-md:flex-col items-center w-full gap-2 max-w-xl place-self-center"
@@ -327,7 +328,7 @@ const AmazonResultsPage = () => {
           <Form
             form={form}
             layout="vertical"
-            className="grid md:grid-cols-4 items-center gap-x-4 w-full"
+            className="grid md:grid-cols-2 lg:grid-cols-4 items-center gap-x-4 w-full"
           >
             {filterItems.map((filter) => (
               <Form.Item
@@ -340,21 +341,21 @@ const AmazonResultsPage = () => {
               </Form.Item>
             ))}
           </Form>
-          <div className="flex items-center gap-3 mt-3">
+          <div className="w-full flex max-md:flex-col items-center justify-end gap-3 mt-3">
             <Button
               type="default"
               onClick={handleSearch}
               loading={isLoading}
               icon={<Filter className="h-4 w-4" />}
               size="large"
-              className="place-self-end px-12 !bg-background/30 backdrop-blur-sm border-primary text-primary"
+              className="md:place-self-end max-md:w-full px-12 !bg-background/30 backdrop-blur-sm border-primary text-primary"
             >
               Apply Filters
             </Button>
             <Button
               size="large"
               loading={isLoading}
-              className="rounded-md px-6  text-gray-300 border-none"
+              className="max-md:w-full  rounded-md px-12  text-gray-300 border-none"
               type="primary"
               // disabled={!searchItem}
               icon={<Search className="h-3.5 -ml-1 mt-1" />}
@@ -373,7 +374,12 @@ const AmazonResultsPage = () => {
       </div>
 
       {/* Results */}
-      <div className="mt-10 w-full max-w-6xl flex flex-col gap-4 items-end">
+      <div
+        className={twMerge(
+          "mt-10 w-full max-w-6xl flex flex-col gap-4 items-end",
+          !filteredData.length && "hidden"
+        )}
+      >
         <Tooltip title="Toggle view">
           <CardWrapper className="w-fit p-2 flex items-center gap-2">
             <LayoutGrid
@@ -393,7 +399,10 @@ const AmazonResultsPage = () => {
           </CardWrapper>
         </Tooltip>
         {viewMode === "grid" ? (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
+          <motion.div
+            className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full"
+            layout
+          >
             {filteredData.map((item) => (
               <CardWrapper key={item.id} className="rounded-xl">
                 <img
@@ -413,7 +422,7 @@ const AmazonResultsPage = () => {
                 </p>
               </CardWrapper>
             ))}
-          </div>
+          </motion.div>
         ) : (
           <Table
             columns={columns}

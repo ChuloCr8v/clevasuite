@@ -48,7 +48,7 @@ const Benefits = () => {
       className="py-20 pt-80 relative z-20 place-self-center w-screen bg-background flex flex-col justify-center items-center"
     >
       <div className="space-y-10 px-4 -mt-48 flex flex-col justify-center items-center  max-w-4xl ">
-        <h2 className="text-3xl font-semibold text-center">
+        <h2 className="text-3xl font-semibold text-center text-gray-900 dark:text-gray-200">
           Turn Competitor Websites Into<br></br> Your Secret Weapon
         </h2>
 
@@ -57,7 +57,7 @@ const Benefits = () => {
             <CardWrapper
               key={index}
               className={twMerge(
-                `text-center p-4 space-y-4 max-md:sticky top-0`,
+                `text-center p-4 space-y-2 max-md:sticky top-0 py-6`,
                 index === 1 && "top-3",
                 index === 2 && "top-6",
                 index === 3 && "top-9",
@@ -66,9 +66,11 @@ const Benefits = () => {
             >
               <div>
                 {feature.icon}
-                <CardTitle className="">{feature.title}</CardTitle>
+                <CardTitle className=" text-gray-900 dark:text-gray-200 text-xl">
+                  {feature.title}
+                </CardTitle>
               </div>
-              <p className="text-muted-foreground">{feature.description}</p>
+              <p className="">{feature.description}</p>
             </CardWrapper>
           ))}
         </div>

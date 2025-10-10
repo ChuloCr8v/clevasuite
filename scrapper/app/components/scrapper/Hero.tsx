@@ -14,7 +14,7 @@ const Hero = () => {
         <div className="flex flex-col justify-center items-center gap-12 w-full">
           <div className="space-y-8 w-full flex flex-col justify-center items-center">
             <div className="space-y-4 flex flex-col justify-center items-center text-center">
-              <h1 className="text-3xl lg:text-5xl font-black md:font-semibold leading-tight">
+              <h1 className="text-3xl text-gray-900 dark:text-white lg:text-5xl font-black md:font-semibold leading-tight">
                 Win the Pricing War <br />
                 <span className="relative inline-block font-extrabold bg-gradient-to-r from-indigo-400 via-fuchsia-500 to-pink-500 bg-clip-text text-transparent shimmer-text">
                   Automate

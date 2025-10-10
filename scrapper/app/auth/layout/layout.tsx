@@ -24,11 +24,11 @@ const AuthLayout = ({ children, className }: Props) => {
 
       <div className="grid lg:grid-cols-2 items-center w-full h-full">
         {/* Branding Header */}
-        <div className="mb-10 flex flex-col items-center justify-center h-full pt-20 z-10">
-          <Link href="/" className="flex flex-col items-center">
+        <div className="mb-10 hidden md:flex flex-col items-center justify-center h-full pt-20 z-10">
+          {/* <Link href="/" className="flex flex-col items-center">
             <h1 className="text-3xl font-bold text-primary">Rainforest</h1>
             <p className="text-gray-500 text-sm">Amazon Data, Simplified</p>
-          </Link>
+          </Link> */}
         </div>
 
         {/* Page Content */}

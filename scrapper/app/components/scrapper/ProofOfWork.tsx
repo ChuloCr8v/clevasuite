@@ -160,17 +160,19 @@ const ProofOfWork = () => {
   const darkMode = theme === "dark";
 
   return (
-    <section className="flex flex-col justify-center items-center mb-24">
-      <div className="max-w-7xl w-full px-4 flex flex-col justify-center items-center gap-6">
-        <div className="space-y-1 text-center mb-4">
-          <h2 className="text-3xl lg:text-4xl font-bold mb-2">Proof of Work</h2>
-          <p className="text-gray-600 dark:text-gray-300 text-center">
+    <section className="flex flex-col justify-center items-center mb-24 bg-gradient-to-b from-gray-300 dark:from-gray-900 to-transparent py-20">
+      <div className="w-full flex flex-col justify-center items-center gap-6">
+        <div className="max-w-7xl space-y-1 text-center mb-4 px-4">
+          <h2 className="text-3xl lg:text-4xl font-bold mb-2 text-gray-900 dark:text-gray-200 ">
+            Proof of Work
+          </h2>
+          <p className="text-center">
             Real projects we've completed for <br></br>our clients with
             downloadable sample data
           </p>
         </div>
 
-        <div className="grid md:grid-cols-4 gap-4 w-full max-md:h-[200px] max-md:overflow-auto hide-scrollbar">
+        <div className="max-w-7xl px-4 grid md:grid-cols-4 gap-4 w-full max-md:h-[200px] max-md:overflow-auto hide-scrollbar">
           {statData.map((item, index) => (
             <CardWrapper
               className={twMerge(
@@ -193,8 +195,8 @@ const ProofOfWork = () => {
         <Marquee
           pauseOnClick
           pauseOnHover
-          gradient={!useIsMobile()}
-          gradientColor={darkMode ? "#0a0a0a" : "white"}
+          // gradient={!useIsMobile()}
+          // gradientColor={darkMode ? "#0a0a0a" : "white"}
           className="flex items-center gap-4 "
         >
           {workData.map((item) => (

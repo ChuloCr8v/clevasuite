@@ -38,7 +38,7 @@ const UseCases = (props: Props) => {
       className="py-20 bg-gradient-to-b from-primary/20 to-transparent relative z-20"
     >
       <div className="max-w-4xl flex flex-col justify-center items-center gap-10 mx-auto px-4">
-        <h2 className="text-3xl font-bold mb-4 text-center">
+        <h2 className="text-3xl font-bold mb-4 text-center text-gray-900 dark:text-gray-200">
           How eCommerce Brands <br></br> Use Our Data
         </h2>
 
@@ -54,12 +54,14 @@ const UseCases = (props: Props) => {
                 index === data.length + 1 && "!-top-20"
               )}
             >
-              <div className="relative px-4 space-y-4 h-full w-full">
-                <div className="flex flex-col justify-center items-center gap-4">
+              <div className="relative px-4 space-y-2 h-full w-full">
+                <div className="flex flex-col justify-center items-center gap-3">
                   {feature.icon}
-                  <CardTitle>{feature.title}</CardTitle>
+                  <CardTitle className="text-xl  text-gray-900 dark:text-gray-200">
+                    {feature.title}
+                  </CardTitle>
                 </div>
-                <p className="text-muted-foreground">{feature.description}</p>
+                <p className="">{feature.description}</p>
               </div>
             </CardWrapper>
           ))}

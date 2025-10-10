@@ -13,6 +13,7 @@ export const ThemeToggle = () => {
 
   return (
     <Button
+      className="!bg-transparent"
       shape="circle"
       onClick={() => {
         setTheme(theme === "light" ? "dark" : "light");

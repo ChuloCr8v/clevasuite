@@ -21,11 +21,9 @@ const Statistics = () => {
     <section className="flex flex-col items-center justify-center relative px-4 mt-4">
       <div className="max-w-4xl grid md:grid-cols-3 gap-2 md:gap-4 w-full">
         {data.map((item) => (
-          <CardWrapper>
+          <CardWrapper className="mb-7">
             <p className="font-semibold text-2xl text-primary">{item.count}</p>
-            <p className="text-gray-600 dark:text-gray-300 text-center">
-              {item.label}
-            </p>
+            <p className="text-center">{item.label}</p>
           </CardWrapper>
         ))}
       </div>

@@ -23,7 +23,7 @@ const HowItWoks = (props: Props) => {
     <section className="py-20" id="how-it-works">
       <div className="flex flex-col justify-center items-center px-4">
         <div className="text-center mb-16">
-          <h2 className="text-3xl lg:text-4xl font-bold mb-4">
+          <h2 className="text-3xl lg:text-4xl font-bold mb-4 text-gray-900 dark:text-gray-200">
             Your Competitor Data <br></br>in 3 Steps
           </h2>
         </div>
@@ -37,7 +37,9 @@ const HowItWoks = (props: Props) => {
               <div className="w-16 h-16 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-2xl font-bold mb-6 text-white">
                 {index + 1}
               </div>
-              <h3 className="text-xl font-bold mb-4">{item.title}</h3>
+              <h3 className="text-xl font-bold mb-2 text-gray-900 dark:text-gray-200">
+                {item.title}
+              </h3>
               <p className="text-muted-foreground">{item.content}</p>
             </div>
           ))}

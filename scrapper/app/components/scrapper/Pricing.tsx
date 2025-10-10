@@ -8,6 +8,8 @@ import ContactModal from "./ContactModal";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import CardWrapper from "../global/CardWrapper";
+import PrimaryButton from "./PrimaryButton";
+import SecondaryButton from "./SecondaryButton";
 
 type Props = {};
 
@@ -52,7 +54,7 @@ export const pricingData: PricingItem[] = [
   {
     title: "Pro",
     subtitle: "For growing stores & research teams",
-    price: 79,
+    price: 59,
     features: [
       "Up to 25,000 products/month",
       "Competitor & category scraping",
@@ -65,7 +67,7 @@ export const pricingData: PricingItem[] = [
   {
     title: "Business",
     subtitle: "For agencies, analysts & enterprise use",
-    price: 199,
+    price: 99,
     features: [
       "Up to 100,000+ products/month",
       "Unlimited competitors & keywords",
@@ -110,98 +112,117 @@ const Pricing = (props: Props) => {
         </div>
 
         {/* Demo Plan */}
-        <CardWrapper className="flex items-start justify-between max-w-[600px] w-full border rounded-xl p-6 relative">
-          <div>
-            <p className="text-2xl font-semibold text-left">
-              {pricingData[0].title}
-            </p>
-            <p className="text-gray-600 dark:text-gray-400">
-              {pricingData[0].subtitle}
-            </p>
-            <div className="space-y-1 -ml-1 mt-4">
-              {pricingData[0].features.map((f, index) => (
-                <div className="flex items-center gap-2" key={index}>
-                  <CheckCircleIcon className="h-4 text-primary" />{" "}
-                  <span className="text-gray-600 dark:text-gray-400">{f}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div>
-            <span className="text-4xl text-black dark:text-white font-semibold">
-              ${pricingData[0].price}
-            </span>
-            /month
-          </div>
-
-          <Button
-            type="primary"
-            className="rounded-full absolute bottom-4 right-4 h-12 w-12"
-          >
-            <Link href={"/scrapper/demo"}>
-              <ArrowRight className="animate-pulse !text-2xl" />
-            </Link>
-          </Button>
-        </CardWrapper>
-
-        {/* Paid Plans */}
-        <div className="grid md:grid-cols-3 gap-4 max-w-7xl w-full mt-8 mx-auto">
-          {pricingData.slice(1).map((item, index) => (
-            <CardWrapper
-              className={twMerge(
-                "space-y-6 relative flex flex-col",
-                index === 1 && "border-primary pt-0 mt-4 md:mt-0"
-              )}
-              key={index}
-            >
-              {index === 1 && (
-                <div className="place-self-center bg-primary text-white rounded-full px-3 py-1 absolute -top-4 w-fit">
-                  Most Popular
-                </div>
-              )}
-              <div>
-                <h2 className="font-semibold text-2xl">{item.title}</h2>
-                <p className="text-gray-600 dark:text-gray-400">
-                  {item.subtitle}
+        <CardWrapper className="flex items-start justify-between max-w-[600px] w-full border p-6 relative !rounded-2xl">
+          <div className="space-y-2 w-full">
+            <div className="w-full">
+              <div className="flex items-center justify-between gap-3 !w-full">
+                <p className="text-2xl font-semibold text-left text-gray-900 dark:text-gray-200">
+                  {pricingData[0].title}
+                </p>
+                <p className="">
+                  <span className="text-4xl text-black dark:text-white font-semibold">
+                    ${pricingData[0].price}
+                  </span>
+                  /month
                 </p>
               </div>
 
-              <div>
-                <span className="text-3xl text-black dark:text-white font-semibold">
-                  ${item.price}
-                </span>
-                /month
-              </div>
-
-              <div className="space-y-1">
-                {item.features.map((f, index) => (
+              <p className="text-gray-600 text-left  dark:text-gray-400 text-sm">
+                {pricingData[0].subtitle}
+              </p>
+              <div className="space-y-3 -ml-1 !mt-4">
+                {pricingData[0].features.map((f, index) => (
                   <div className="flex items-center gap-2" key={index}>
                     <CheckCircleIcon className="h-4 text-primary" />{" "}
-                    <span className="text-gray-600 dark:text-gray-400">
+                    <span className="text-gray-600 dark:text-gray-400 text-sm">
                       {f}
                     </span>
                   </div>
                 ))}
+
+                <Button
+                  type="primary"
+                  className="rounded-full bg-gradient-to-l from-pink-500 to-primary absolute bottom-4 right-4 h-12 w-12"
+                >
+                  <Link href={"/scrapper/demo"}>
+                    <ArrowRight className="animate-pulse !text-2xl" />
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </CardWrapper>
+
+        {/* Paid Plans */}
+        <div className="grid lg:grid-cols-3 gap-4 max-w-7xl w-full mt-8 lg:mt-16 mx-auto">
+          {pricingData.slice(1).map((item, index) => (
+            <CardWrapper
+              className={twMerge(
+                "max-lg:max-w-[600px] max-lg:place-self-center justify-between flex flex-col !rounded-2xl",
+                index === 1 && "border-pink-500 pt-0 mt-4 lg:mt-0"
+              )}
+              key={index}
+            >
+              <div className="space-y-6 relative flex flex-col">
+                {index === 1 && (
+                  <div className="place-self-center bg-background border border-pink-600  text-pink-600 rounded-full px-6 py-2 absolute -top-6 w-fit">
+                    Most Popular
+                  </div>
+                )}
+                <div>
+                  <h2
+                    className={twMerge(
+                      "font-semibold text-2xl text-gray-950 dark:text-gray-200 pt-4"
+                    )}
+                  >
+                    {item.title}
+                  </h2>
+                  <p className="text-gray-600 dark:text-gray-400 text-sm">
+                    {item.subtitle}
+                  </p>
+                </div>
+
+                <div className="dark:text-gray-400 text-gray-600">
+                  <span className="text-3xl text-pink-500 font-semibold">
+                    ${item.price}
+                  </span>
+                  /month
+                </div>
+
+                <div className="space-y-3">
+                  {item.features.map((f, index) => (
+                    <div className="flex items-center gap-2" key={index}>
+                      <CheckCircleIcon className="h-4 text-pink-500" />{" "}
+                      <span className="text-gray-600 dark:text-gray-400 text-sm">
+                        {f}
+                      </span>
+                    </div>
+                  ))}
+                </div>
               </div>
 
-              <Button
+              <SecondaryButton
+                className="!w-full md:max-w-full mt-6 shadow-none *:!text-sm"
                 onClick={() => handleClick(item.title, item)}
-                type="primary"
-                className="w-full h-9 font-semibold"
-              >
-                {item.title === "Starter"
-                  ? "Start Free Trial"
-                  : item.title === "Pro"
-                  ? "Upgrade to Pro"
-                  : "Contact Sales"}
-              </Button>
+                text={
+                  item.title === "Starter"
+                    ? "Start Free Trial"
+                    : item.title === "Pro"
+                    ? "Upgrade to Pro"
+                    : "Contact Sales"
+                }
+                link={""}
+                icon={undefined}
+              />
             </CardWrapper>
           ))}
         </div>
 
-        <Button size="large" type="primary" className="place-self-center mt-12">
-          Custom Data Request
-        </Button>
+        <PrimaryButton
+          type="BUTTON"
+          className="place-self-center mt-12"
+          text="Custom Data Request"
+        />
       </div>
 
       <ContactModal

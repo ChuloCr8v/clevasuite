@@ -29,7 +29,7 @@ const Trust = (props: Props) => {
     <div className="flex flex-col justify-center items-center px-4 -mt-24">
       <CardWrapper className="px-0 max-w-4xl w-full place-self-center py-12 rounded-2xl">
         <div className="text-center">
-          <p className="text-xl md:text-2xl font-bold mb-8 px-4 ">
+          <p className="text-xl md:text-2xl font-bold mb-8 px-4 text-gray-900 dark:text-gray-200">
             Trusted by 200+ eCommerce brands and agencies
           </p>
           <Marquee loop={0} className="max-md:my-12 md:my-8">
@@ -45,7 +45,7 @@ const Trust = (props: Props) => {
               </div>
             ))}
           </Marquee>
-          <p className="text-sm text-muted-foreground mt-4">
+          <p className="text-sm mt-4">
             Powered scrapers for 3 of the top 50 Shopify stores
           </p>
         </div>

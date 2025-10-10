@@ -1,22 +1,17 @@
 "use client";
 
-import React, { ReactNode, Suspense, useEffect, useState } from "react";
-import Footer from "./footer";
+import React, { ReactNode } from "react";
 import Header from "../components/scrapper/layout/Header";
+import { usePathname } from "next/navigation"; // ✅ better for Next.js routing
+import Footer from "../components/scrapper/footer";
 
 type Props = {
   children: ReactNode;
 };
 
 const Layout = ({ children }: Props) => {
-  const [showLayout, setShowLayout] = useState(false);
-
-  useEffect(() => {
-    const route = window.location.pathname;
-
-    console.log("first", showLayout);
-    setShowLayout(route.includes("auth"));
-  }, [showLayout]);
+  const pathname = usePathname();
+  const showLayout = !pathname.includes("auth"); // ✅ instantly reactive on route change
 
   return (
     <div className="text-gray-600 dark:text-gray-500">

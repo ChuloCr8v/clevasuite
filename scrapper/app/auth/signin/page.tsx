@@ -15,11 +15,13 @@ const SignInPage = () => {
     <AuthLayout>
       <div className="w-full space-y-4">
         <div className="text-center">
-          <h2 className="text-3xl font-semibold mb-2">Welcome Back</h2>
-          <p className="text-gray-500">Sign in to access your dashboard.</p>
+          <h2 className="text-3xl font-semibold mb-2 text-gray-200">
+            Welcome Back
+          </h2>
+          <p className="">Sign in to access your dashboard.</p>
         </div>
 
-        <Form layout="vertical" onFinish={onFinish} className="w-full">
+        <Form layout="vertical" onFinish={onFinish} className="w-full !mt-4">
           <Form.Item
             label="Email"
             name="email"
@@ -33,7 +35,11 @@ const SignInPage = () => {
             name="password"
             rules={[{ required: true, message: "Please enter your password" }]}
           >
-            <Input.Password size="large" placeholder="********" />
+            <Input.Password
+              size="large"
+              placeholder="********"
+              className="!bg-transparent"
+            />
           </Form.Item>
 
           <Button
