@@ -42,7 +42,7 @@ const UseCases = (props: Props) => {
           How eCommerce Brands <br></br> Use Our Data
         </h2>
 
-        <div className="grid md:grid-cols-2  gap-4 max-md:h-[190px] max-md:overflow-auto hide-scrollbar ">
+        <div className="grid md:grid-cols-2  gap-4 max-md:h-[300px] max-md:overflow-auto hide-scrollbar ">
           {data.map((feature, index) => (
             <CardWrapper
               key={index}

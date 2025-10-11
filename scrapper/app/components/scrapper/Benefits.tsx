@@ -80,6 +80,7 @@ const Benefits = () => {
             icon={<FaArrowRight />}
             link={"/#demo"}
             text={"Free Demo"}
+            className="w-full"
           />
           <SecondaryButton
             link={"/#pricing"}

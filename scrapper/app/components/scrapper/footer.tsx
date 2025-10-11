@@ -7,9 +7,9 @@ type Props = {};
 
 const ScrapperFooter = (props: Props) => {
   return (
-    <footer className="py-12">
+    <footer className="border-t pt-12 pb-8 -mt-16">
       <div className="max-w-4xl mx-auto px-4">
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex max-md:flex-col items-start justify-between gap-8 md:gap-4">
           <div className="flex flex-col items-start max-w-2xl">
             <Link href="#hero" className="flex items-center space-x-2 mb-2">
               <span className="text-primary font-black text-2xl">
@@ -21,7 +21,7 @@ const ScrapperFooter = (props: Props) => {
             </p>
           </div>
 
-          <div className="grid grid-cols-3 items-end basis-full">
+          <div className="max-md:space-y-8 md:grid grid-cols-3 items-end basis-full">
             <div className="place-self-end">
               <h4 className="font-semibold mb-4">Trust Signals</h4>
               <ul className="space-y-4 text-sm text-muted-foreground">
@@ -40,7 +40,7 @@ const ScrapperFooter = (props: Props) => {
               </ul>
             </div>
 
-            <div className="place-self-end">
+            <div className="md:place-self-end">
               <h4 className="font-semibold mb-4">Legal</h4>
               <ul className="space-y-4 text-sm text-muted-foreground">
                 <li>
@@ -61,7 +61,7 @@ const ScrapperFooter = (props: Props) => {
               </ul>
             </div>
 
-            <div className="place-self-end">
+            <div className="md:place-self-end">
               <h4 className="font-semibold mb-4">Contact</h4>
               <ul className="space-y-4 text-sm text-muted-foreground">
                 <li>

@@ -7,9 +7,9 @@ import SecondaryButton from "./SecondaryButton";
 const CTA = () => {
   return (
     <section className="py-12 px-4">
-      <div className="container mx-auto px-4 text-center max-w-4xl rounded-3xl bg-gradient-to-b from-primary/20 to-green-600/20 dark:to-transparent py-20">
-        <h2 className="text-3xl lg:text-4xl font-bold mb-4">
-          Stop Guessing – Start Outpricing
+      <div className="container mx-auto px-4 text-center max-w-4xl rounded-3xl bg-gradient-to-b from-primary/20 to-transparent py-20">
+        <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-4">
+          Stop Guessing, Start Outpricing
         </h2>
         <p className="mb-8 opacity-90">
           Join 1,200+ eCommerce brands using our data to win the pricing war
