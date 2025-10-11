@@ -26,7 +26,7 @@ const SecondaryButton = ({
         <button
           type="button"
           className={twMerge(
-            "md:max-w-[200px] w-full py-3 border hover:!border-pink-500 border-pink-500/40 hover:text-pink-500 text-pink-500 duration-300 bg-white/20 backdrop-blur-xl rounded-full  hover:scale-105 transition-transform shadow-lg shadow-pink-500/20 ",
+            "md:max-w-[200px] w-full py-3 border hover:!border-pink-500 border-pink-500/40 hover:text-pink-500 text-pink-500 duration-300 bg-white/20 dark/bg-black/20 backdrop-blur-xl rounded-full  hover:scale-105 transition-transform shadow-lg shadow-pink-500/20 ",
             className
           )}
         >
@@ -43,7 +43,7 @@ const SecondaryButton = ({
           onClick={onClick}
           type="button"
           className={twMerge(
-            "bg-gradient-to-r from-pink-500 to-purple-500 text-white px-8 py-3 rounded-full font-semibold hover:scale-105 transition-transform shadow-lg shadow-pink-500/30 relative z-10",
+            "md:max-w-[200px] w-full py-3 border hover:!border-pink-500 border-pink-500/40 hover:text-pink-500 text-pink-500 duration-300 bg-white/20 dark/bg-black/20 backdrop-blur-xl rounded-full  hover:scale-105 transition-transform shadow-lg shadow-pink-500/20 ",
             className
           )}
         >
